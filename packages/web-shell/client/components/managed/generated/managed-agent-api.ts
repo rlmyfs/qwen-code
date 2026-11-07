@@ -3171,6 +3171,7 @@ export interface components {
                 unavailable: number;
                 unknown: number;
             };
+            measurements?: components["schemas"]["ManagedActivityMeasurementTotals"];
         };
         ManagedActivityFile: {
             /** @enum {string} */
@@ -3215,6 +3216,7 @@ export interface components {
             conflictingEvidence?: boolean;
             taskState?: string;
             taskRuntimeState?: string | null;
+            measurements?: components["schemas"]["ManagedActivityMeasurement"];
         };
         ManagedActivityStatistics: {
             tools: components["schemas"]["ManagedActivityMetrics"];
@@ -3251,6 +3253,7 @@ export interface components {
                 write: components["schemas"]["ManagedActivityMetrics"];
                 edit: components["schemas"]["ManagedActivityMetrics"];
             };
+            measurementStartSequence?: string;
         };
         ManagedDiagnosticActivityStats: {
             /** @constant */
@@ -3328,6 +3331,7 @@ export interface components {
                 conflictingEvidence?: boolean;
                 taskState?: string;
                 taskRuntimeState?: string | null;
+                measurements?: components["schemas"]["ManagedActivityMeasurement"];
             }[];
             hasMore: boolean;
             nextCursor: string | null;
@@ -3374,6 +3378,7 @@ export interface components {
                 conflictingEvidence?: boolean;
                 taskState?: string;
                 taskRuntimeState?: string | null;
+                measurements?: components["schemas"]["ManagedActivityMeasurement"];
             }[];
             hasMore: boolean;
             nextCursor: string | null;
@@ -3433,6 +3438,38 @@ export interface components {
         WebShellExtensionApplyLookup: {
             sessionId: string;
             idempotencyKey: string;
+        };
+        ManagedActivityMeasurement: {
+            sourceSequence: string;
+            /** @enum {string} */
+            availability: "available" | "partial" | "unsupported";
+            executionDurationMs: string | null;
+            file: {
+                /** @enum {string} */
+                operation: "read" | "write" | "edit";
+                /** @enum {string} */
+                status: "measured" | "unchanged" | "unmeasured";
+                modelLinesAdded: string | null;
+                modelLinesRemoved: string | null;
+                appliedLinesAdded: string | null;
+                appliedLinesRemoved: string | null;
+            } | null;
+        };
+        ManagedActivityMeasurementTotals: {
+            /** @enum {string} */
+            availability: "available" | "partial" | "not_recorded" | "unsupported";
+            recorded: string;
+            unsupported: string;
+            executionDurationMs: string;
+            executionDurationSamples: string;
+            fileSamples: string;
+            modelDiffSamples: string;
+            appliedDiffSamples: string;
+            modelLinesAdded: string;
+            modelLinesRemoved: string;
+            appliedLinesAdded: string;
+            appliedLinesRemoved: string;
+            partial: string;
         };
     };
     responses: {
